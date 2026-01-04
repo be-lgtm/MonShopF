@@ -1,0 +1,73 @@
+﻿@page
+@model MonShop.Pages.Orders.IndexModel
+
+@{
+    ViewData["Title"] = "Mes Commandes";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">📋 Mes Commandes</h1>
+
+    @if (Model.Orders.Count == 0)
+    {
+        <div class="alert alert-info text-center py-5">
+            <h4>Aucune commande</h4>
+            <p>Vous n'avez pas encore passé de commande.</p>
+            <a href="/Shop" class="btn btn-primary">🛍️ Découvrir nos produits</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var order in Model.Orders)
+            {
+                <div class="col-12 mb-3">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Commande @order.OrderNumber</strong><br>
+                                <small class="text-muted">@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</small>
+                            </div>
+                            <div>
+                                @if (order.Status == "Confirmée")
+                                {
+                                    <span class="badge bg-success">@order.Status</span>
+                                }
+                                else if (order.Status == "En attente")
+                                {
+                                    <span class="badge bg-warning">@order.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@order.Status</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h6>Articles (@order.OrderItems.Count):</h6>
+                                    <ul class="list-unstyled">
+                                        @foreach (var item in order.OrderItems)
+                                        {
+                                            <li>
+                                                <strong>@item.Product.Name</strong> x @item.Quantity
+                                                - @((item.UnitPrice * item.Quantity).ToString("C"))
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <h5 class="text-danger">@order.TotalAmount.ToString("C")</h5>
+                                    <a href="/Checkout/Confirmation?orderId=@order.Id" class="btn btn-sm btn-outline-primary">
+                                        Voir les détails
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

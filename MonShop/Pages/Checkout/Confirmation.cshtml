@@ -1,0 +1,147 @@
+﻿@page
+@model MonShop.Pages.Checkout.ConfirmationModel
+
+@{
+    ViewData["Title"] = "Confirmation";
+}
+
+<style>
+    .confirmation-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .checkmark {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: white;
+        color: #28a745;
+        font-size: 50px;
+        line-height: 80px;
+        margin: 0 auto 20px;
+        animation: scaleIn 0.5s ease-in-out;
+    }
+
+    @@keyframes scaleIn {
+        0% {
+            transform: scale(0);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .order-details {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="confirmation-box">
+                <div class="checkmark">✓</div>
+                <h1>Commande confirmée !</h1>
+                <p class="lead mb-0">Merci pour votre achat, @Model.Order.CustomerName</p>
+                <p>Vous allez recevoir un email de confirmation à <strong>@Model.Order.CustomerEmail</strong></p>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📋 Détails de la commande</h5>
+                </div>
+                <div class="card-body">
+                    <div class="order-details">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <strong>Numéro de commande:</strong><br>
+                                <span class="badge bg-dark fs-6">@Model.Order.OrderNumber</span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <strong>Date:</strong><br>
+                                @Model.Order.OrderDate.ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <strong>Statut:</strong><br>
+                                <span class="badge bg-success">@Model.Order.Status</span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <strong>Montant total:</strong><br>
+                                <span class="text-danger fs-5 fw-bold">@Model.Order.TotalAmount.ToString("C")</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="mt-4 mb-3">📦 Articles commandés</h6>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Produit</th>
+                                    <th>Prix unitaire</th>
+                                    <th>Quantité</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Order.OrderItems)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>@item.Product.Name</strong><br>
+                                            <small class="text-muted">@item.Product.Category</small>
+                                        </td>
+                                        <td>@item.UnitPrice.ToString("C")</td>
+                                        <td>@item.Quantity</td>
+                                        <td class="fw-bold">@((item.UnitPrice * item.Quantity).ToString("C"))</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                    <td class="fw-bold text-danger fs-5">@Model.Order.TotalAmount.ToString("C")</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <h6 class="mt-4 mb-3">🚚 Adresse de livraison</h6>
+                    <div class="order-details">
+                        <p class="mb-1"><strong>@Model.Order.CustomerName</strong></p>
+                        <p class="mb-1">@Model.Order.ShippingAddress</p>
+                        <p class="mb-1">@Model.Order.ShippingZipCode @Model.Order.ShippingCity</p>
+                        <p class="mb-0">
+                            📧 @Model.Order.CustomerEmail<br>
+                            📱 @Model.Order.CustomerPhone
+                        </p>
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        <strong>ℹ️ Information:</strong> Votre commande sera expédiée sous 24-48h. Vous recevrez un email avec le numéro de suivi.
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="/Shop" class="btn btn-primary btn-lg">
+                            🛍️ Continuer mes achats
+                        </a>
+                        <a href="/Orders" class="btn btn-outline-secondary">
+                            📋 Voir mes commandes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

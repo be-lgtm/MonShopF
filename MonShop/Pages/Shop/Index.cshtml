@@ -1,0 +1,127 @@
+﻿@page
+@model MonShop.Pages.Shop.IndexModel
+
+@{
+    ViewData["Title"] = "Boutique";
+}
+
+<style>
+    .product-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        height: 100%;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .product-img {
+        height: 200px;
+        object-fit: cover;
+        background-color: #f8f9fa;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #dc3545;
+    }
+
+    .btn-cart {
+        background-color: #ff9900;
+        border: none;
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .btn-cart:hover {
+        background-color: #ffac31;
+        color: #fff;
+    }
+
+    .stock-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: rgba(0,0,0,0.7);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="container-fluid bg-dark text-white py-4 mb-4">
+    <div class="container">
+        <h1 class="display-4">🛍️ Boutique MonShop</h1>
+        <p class="lead">Découvrez nos meilleurs produits aux meilleurs prix !</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Tous nos produits (@Model.Products.Count)</h2>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <div style="position: relative;">
+                        <img src="@product.ImageUrl" class="card-img-top product-img" alt="@product.Name">
+                        <span class="stock-badge">
+                            @if (product.Stock > 0)
+                            {
+                                <span>✅ Stock: @product.Stock</span>
+                            }
+                            else
+                            {
+                                <span>❌ Rupture</span>
+                            }
+                        </span>
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-secondary mb-2 align-self-start">@product.Category</span>
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text text-muted small">@product.Description</p>
+                        <div class="mt-auto">
+                            <p class="price mb-2">@product.Price.ToString("C")</p>
+
+                            @if (product.Stock > 0)
+                            {
+                                <form method="post" asp-page-handler="AddToCart">
+                                    <input type="hidden" name="productId" value="@product.Id" />
+                                    <button type="submit" class="btn btn-cart w-100">
+                                        🛒 Ajouter au panier
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button class="btn btn-secondary w-100" disabled>
+                                    Rupture de stock
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model.Products.Count == 0)
+    {
+        <div class="alert alert-info text-center mt-5" role="alert">
+            <h4>Aucun produit disponible pour le moment</h4>
+            <p>Revenez bientôt pour découvrir nos nouveautés !</p>
+        </div>
+    }
+</div>

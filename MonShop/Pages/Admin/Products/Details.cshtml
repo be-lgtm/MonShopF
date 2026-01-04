@@ -1,0 +1,34 @@
+﻿@page "{id:int}"
+@model MonShop.Pages.Admin.Products.DetailsModel
+
+<h1>Détails du produit</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Nom</dt>
+    <dd class="col-sm-9">@Model.Product.Name</dd>
+
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Product.Description</dd>
+
+    <dt class="col-sm-3">Prix</dt>
+    <dd class="col-sm-9">@Model.Product.Price.ToString("F2")</dd>
+
+    <dt class="col-sm-3">Catégorie</dt>
+    <dd class="col-sm-9">@Model.Product.Category</dd>
+
+    <dt class="col-sm-3">Stock</dt>
+    <dd class="col-sm-9">@Model.Product.Stock</dd>
+
+    <dt class="col-sm-3">Image</dt>
+    <dd class="col-sm-9">
+        <img src="@Model.Product.ImageUrl" alt="@Model.Product.Name" style="max-width:300px;" />
+    </dd>
+
+    <dt class="col-sm-3">Créé le</dt>
+    <dd class="col-sm-9">@Model.Product.CreatedAt</dd>
+</dl>
+
+<p>
+    <a class="btn btn-warning" asp-page="Edit" asp-route-id="@Model.Product.Id">Modifier</a>
+    <a class="btn btn-secondary" asp-page="Index">Retour</a>
+</p>

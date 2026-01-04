@@ -1,0 +1,41 @@
+﻿@page
+@model MonShop.Pages.Admin.Products.IndexModel
+
+<h1>Admin - Produits</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create">Ajouter un produit</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Catégorie</th>
+            <th>Prix</th>
+            <th>Stock</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Category</td>
+                <td>@p.Price.ToString("F2")</td>
+                <td>@p.Stock</td>
+                <td>
+                    <a class="btn btn-sm btn-info" asp-page="Details" asp-route-id="@p.Id">Détails</a>
+                    <a class="btn btn-sm btn-warning" asp-page="Edit" asp-route-id="@p.Id">Modifier</a>
+                    <a class="btn btn-sm btn-danger" asp-page="Delete" asp-route-id="@p.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (TempData["Message"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}

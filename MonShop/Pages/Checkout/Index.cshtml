@@ -1,0 +1,101 @@
+﻿@page
+@model MonShop.Pages.Checkout.IndexModel
+
+@{
+    ViewData["Title"] = "Paiement";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">💳 Finaliser la commande</h1>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Informations de livraison</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Nom complet *</label>
+                                <input asp-for="CustomerName" class="form-control" placeholder=" " />
+                                <span asp-validation-for="CustomerName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                <input asp-for="CustomerEmail" type="email" class="form-control" placeholder="" />
+                                <span asp-validation-for="CustomerEmail" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Téléphone *</label>
+                                <input asp-for="CustomerPhone" class="form-control" placeholder="" />
+                                <span asp-validation-for="CustomerPhone" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Adresse *</label>
+                                <input asp-for="ShippingAddress" class="form-control" placeholder="" />
+                                <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ville *</label>
+                                <input asp-for="ShippingCity" class="form-control" placeholder="" />
+                                <span asp-validation-for="ShippingCity" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Code postal *</label>
+                                <input asp-for="ShippingZipCode" class="form-control" placeholder="" />
+                                <span asp-validation-for="ShippingZipCode" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                ✓ Confirmer la commande
+                            </button>
+                            <a href="/Cart" class="btn btn-outline-secondary">
+                                ← Retour au panier
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Récapitulatif</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>@item.Product.Name x @item.Quantity</span>
+                            <span>@((item.Product.Price * item.Quantity).ToString("C"))</span>
+                        </div>
+                    }
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Livraison:</span>
+                        <span class="text-success">GRATUITE</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <strong>Total:</strong>
+                        <strong class="text-danger fs-4">@Model.Total.ToString("C")</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
